@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Dosen {
+  id                   String   @id @default(uuid())
+  nip                  String   @unique
+  nama                 String
+  email                String?
+  noHp                 String?
+  prodi                String
+  fakultas             String
+  jabatanFungsional    Jabatan
+  golongan             String?
+  sertifikatMengajar   Boolean  @default(false)
+  sertifikatKompetensi Boolean  @default(false)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@map("dosen")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+enum Jabatan {
+  AsistenAhli
+  Lektor
+  LektorKepala
+  GuruBesar
+}
